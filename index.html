@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Ge2 Dictionary CTA Button</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .mobile-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            padding: 30px 25px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            color: #7f8c8d;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        
+        /* Mobile CTA Button */
+        .mobile-cta-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 15px;
+            height: 70px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            line-height: 70px;
+            margin-bottom: 25px;
+            cursor: pointer;
+        }
+        
+        .mobile-cta-button:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .mobile-cta-button:hover {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        }
+        
+        .button-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 0 20px;
+        }
+        
+        .button-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: #f1c40f;
+            flex-shrink: 0;
+        }
+        
+        .scrolling-text-container {
+            position: relative;
+            width: 100%;
+            height: 30px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .scrolling-text {
+            position: absolute;
+            white-space: nowrap;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #f1c40f;
+            animation: scroll-text 10s linear infinite;
+            padding-right: 50px;
+        }
+        
+        @keyframes scroll-text {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Social Media Section */
+        .social-section {
+            text-align: center;
+            margin: 25px 0 20px;
+            padding: 20px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .social-title {
+            font-size: 1.1rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .social-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-btn:active {
+            transform: scale(0.9);
+        }
+        
+        .social-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .social-btn:nth-child(1) {
+            background: linear-gradient(135deg, #4285f4, #34a853);
+        }
+        
+        .social-btn:nth-child(2),
+        .social-btn:nth-child(3) {
+            background: linear-gradient(135deg, #ff0000, #cc0000);
+        }
+        
+        .social-btn:nth-child(4) {
+            background: linear-gradient(135deg, #1877f2, #0d5cb6);
+        }
+        
+        .social-btn:nth-child(5) {
+            background: linear-gradient(135deg, #0088cc, #006699);
+        }
+        
+        .footer-text {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            line-height: 1.5;
+            text-align: center;
+            margin-top: 10px;
+            padding: 0 10px;
+        }
+        
+        .footer-text.oromo {
+            font-style: italic;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        
+        /* Collapsible Sections */
+        .collapsible-container {
+            margin-top: 20px;
+        }
+        
+        .collapsible-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 18px 20px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 5px;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.2);
+        }
+        
+        .collapsible-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .collapsible-btn:hover {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+        }
+        
+        .collapsible-btn.active {
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .collapsible-btn i:first-child {
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        .collapsible-btn .chevron {
+            transition: transform 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .collapsible-btn.active .chevron {
+            transform: rotate(180deg);
+        }
+        
+        .collapsible-content {
+            background-color: #f8f9fa;
+            border-radius: 0 0 12px 12px;
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .collapsible-content.expanded {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .collapsible-content p, 
+        .collapsible-content ol,
+        .collapsible-content .features-list {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .collapsible-content strong {
+            color: #2c3e50;
+        }
+        
+        .collapsible-content ol {
+            padding-left: 20px;
+        }
+        
+        .collapsible-content li {
+            margin-bottom: 8px;
+        }
+        
+        /* Features List */
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            font-size: 0.95rem;
+            color: #2c3e50;
+        }
+        
+        /* Special styling for each collapsible button */
+        #directions-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+        
+        #directions-btn:hover, #directions-btn.active {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+        }
+        
+        #features-btn {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+        
+        #features-btn:hover, #features-btn.active {
+            background: linear-gradient(135deg, #8e44ad 0%, #9b59b6 100%);
+        }
+        
+        #instructions-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        #instructions-btn:hover, #instructions-btn.active {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+            font-size: 0.85rem;
+        }
+        
+        /* Touch Feedback */
+        @media (hover: hover) {
+            .mobile-cta-button:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 25px rgba(52, 152, 219, 0.4);
+            }
+            
+            .social-btn:hover {
+                transform: translateY(-5px);
+            }
+            
+            .collapsible-btn:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+            }
+        }
+        
+        /* Small Mobile Optimization */
+        @media (max-width: 380px) {
+            .mobile-container {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .mobile-cta-button {
+                height: 65px;
+                line-height: 65px;
+            }
+            
+            .scrolling-text {
+                font-size: 1.2rem;
+            }
+            
+            .button-icon {
+                font-size: 1.3rem;
+                margin-right: 10px;
+            }
+            
+            .social-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+            
+            .social-container {
+                gap: 12px;
+            }
+            
+            .collapsible-btn {
+                padding: 15px 18px;
+                font-size: 1rem;
+            }
+        }
+        
+        /* Dark Mode Support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #121212 0%, #2c2c2c 100%);
+            }
+            
+            .mobile-container {
+                background-color: #1e1e1e;
+                color: #f0f0f0;
+            }
+            
+            .header h1 {
+                color: #f0f0f0;
+            }
+            
+            .header p {
+                color: #b0b0b0;
+            }
+            
+            .social-section {
+                border-top-color: #333;
+                border-bottom-color: #333;
+            }
+            
+            .social-title {
+                color: #f0f0f0;
+            }
+            
+            .footer-text.oromo {
+                color: #f0f0f0;
+            }
+            
+            .collapsible-content {
+                background-color: #2a2a2a;
+            }
+            
+            .feature-item {
+                background-color: #333;
+            }
+            
+            .feature-text {
+                color: #f0f0f0;
+            }
+            
+            .collapsible-content p, 
+            .collapsible-content ol,
+            .collapsible-content li {
+                color: #b0b0b0;
+            }
+            
+            .collapsible-content strong {
+                color: #f0f0f0;
+            }
+            
+            .footer {
+                border-top-color: #333;
+                color: #b0b0b0;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading-dots {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 10px;
+        }
+        
+        .loading-dots span {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #f1c40f;
+            display: inline-block;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        
+        .loading-dots span:nth-child(1) {
+            animation-delay: -0.32s;
+        }
+        
+        .loading-dots span:nth-child(2) {
+            animation-delay: -0.16s;
+        }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { 
+                transform: scale(0);
+            } 
+            40% { 
+                transform: scale(1.0);
+            }
+        }
+        
+        /* Show/Hide Oromo Text Button */
+        .toggle-oromo-btn {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px auto;
+            display: block;
+            box-shadow: 0 4px 8px rgba(243, 156, 18, 0.2);
+        }
+        
+        .toggle-oromo-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .toggle-oromo-btn:hover {
+            background: linear-gradient(135deg, #e67e22, #f39c12);
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <div class="header">
+            <h1>Ge2 Dictionary</h1>
+            <p>Translate words between Afaan Oromoo and English instantly with Google Translate</p>
+        </div>
+        
+        <!-- Main CTA Button -->
+        <a href="https://translate.google.com/?hl=om&sl=om&tl=en&op=translate" 
+           target="_blank" 
+           class="mobile-cta-button" 
+           id="dictionary-button">
+            <div class="button-content">
+                <i class="fas fa-book-open button-icon"></i>
+                <div class="scrolling-text-container">
+                    <div class="scrolling-text">Ge2 Dictionary • Ge2 Dictionary • Ge2 Dictionary •</div>
+                </div>
+            </div>
+        </a>
+        
+        <div style="text-align: center; margin-bottom: 15px; font-size: 0.9rem; color: #7f8c8d;">
+            Tap to open Google Translate for Afaan Oromoo ↔ English
+        </div>
+        
+        <!-- Social Media Section -->
+        <div class="social-section">
+            <div class="social-title">Connect with Ge2 Media</div>
+            <div class="social-container">
+                <a href="https://getu-bible-quizzes.pages.dev/" class="social-btn" target="_blank" title="Ge2 Media Website">
+                    <i class="fas fa-globe"></i>
+                </a>
+                <a href="https://www.youtube.com/@GetuDegefe" class="social-btn" target="_blank" title="Getube YouTube Channel">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://youtube.com/@ge2media?si=fm4-mT2iTsNDXrbI" class="social-btn" target="_blank" title="Ge2 Media YouTube (Secondary)">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.facebook.com/share/1GZTNjg2ZW/" class="social-btn" target="_blank" title="Ge2 Media Facebook">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://t.me/Ge2Media" class="social-btn" target="_blank" title="Ge2 Media Telegram">
+                    <i class="fab fa-telegram"></i>
+                </a>
+            </div>
+            
+            <button class="toggle-oromo-btn" id="toggle-oromo-btn">
+                Show Message in Afaan Oromoo
+            </button>
+            
+            <div class="footer-text oromo" id="oromo-text" style="display: none;">
+                Tajaajila keenya miidiyaa hawaasaa keenya namootaaf qooduudhaan deeggaraa! Eebbifamtaniittu!!
+            </div>
+            
+            <div class="footer-text" style="margin-top: 5px;">
+                Follow us on social media for more educational content
+            </div>
+        </div>
+        
+        <!-- Collapsible Sections Container -->
+        <div class="collapsible-container">
+            
+            <!-- Translation Directions Section -->
+            <button class="collapsible-btn" id="directions-btn">
+                <div>
+                    <i class="fas fa-language"></i>
+                    Translation Directions
+                </div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </button>
+            <div class="collapsible-content" id="directions-content">
+                <p>This link opens Google Translate pre-configured for <strong>Afaan Oromoo to English</strong> translation. You can easily switch between languages or use the bidirectional translation feature.</p>
+            </div>
+            
+            <!-- Dictionary Features Section -->
+            <button class="collapsible-btn" id="features-btn">
+                <div>
+                    <i class="fas fa-star"></i>
+                    Dictionary Features
+                </div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </button>
+            <div class="collapsible-content" id="features-content">
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <div class="feature-text">Bidirectional translation between Afaan Oromoo and English</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-volume-up"></i>
+                        </div>
+                        <div class="feature-text">Audio pronunciation for both languages</div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="feature-text">Translation history and saved phrases</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- How to Use Section -->
+            <button class="collapsible-btn" id="instructions-btn">
+                <div>
+                    <i class="fas fa-question-circle"></i>
+                    How to Use
+                </div>
+                <i class="fas fa-chevron-down chevron"></i>
+            </button>
+            <div class="collapsible-content" id="instructions-content">
+                <ol>
+                    <li><strong>Tap the Ge2 Dictionary button</strong> above to open Google Translate</li>
+                    <li><strong>Type or paste text</strong> in Afaan Oromoo or English</li>
+                    <li><strong>View instant translation</strong> with pronunciation guide</li>
+                    <li><strong>Switch language direction</strong> using the swap button if needed</li>
+                </ol>
+            </div>
+            
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>Ge2 Education & Tutorials</p>
+            <p>Mobile Dictionary Tool</p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dictionaryButton = document.getElementById('dictionary-button');
+            const oromoText = document.getElementById('oromo-text');
+            const toggleOromoBtn = document.getElementById('toggle-oromo-btn');
+            
+            // Collapsible sections functionality
+            const collapsibleBtns = document.querySelectorAll('.collapsible-btn');
+            
+            collapsibleBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Toggle active class on the button
+                    this.classList.toggle('active');
+                    
+                    // Get the corresponding content
+                    const contentId = this.id.replace('-btn', '-content');
+                    const content = document.getElementById(contentId);
+                    
+                    // Toggle expanded class on the content
+                    content.classList.toggle('expanded');
+                    
+                    // Close other sections if this one is opening
+                    if (this.classList.contains('active')) {
+                        collapsibleBtns.forEach(otherBtn => {
+                            if (otherBtn !== this && otherBtn.classList.contains('active')) {
+                                otherBtn.classList.remove('active');
+                                const otherContentId = otherBtn.id.replace('-btn', '-content');
+                                const otherContent = document.getElementById(otherContentId);
+                                otherContent.classList.remove('expanded');
+                            }
+                        });
+                    }
+                });
+            });
+            
+            // Initialize all sections as collapsed
+            document.querySelectorAll('.collapsible-content').forEach(content => {
+                content.style.display = 'block'; // Ensure it's block for animation
+            });
+            
+            // Toggle Oromo text visibility
+            toggleOromoBtn.addEventListener('click', function() {
+                if (oromoText.style.display === 'none') {
+                    oromoText.style.display = 'block';
+                    toggleOromoBtn.textContent = 'Hide Afaan Oromoo Message';
+                } else {
+                    oromoText.style.display = 'none';
+                    toggleOromoBtn.textContent = 'Show Message in Afaan Oromoo';
+                }
+            });
+            
+            // Add touch/click feedback to dictionary button
+            dictionaryButton.addEventListener('touchstart', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            dictionaryButton.addEventListener('touchend', function() {
+                this.style.transform = '';
+            });
+            
+            dictionaryButton.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.95)';
+            });
+            
+            dictionaryButton.addEventListener('mouseup', function() {
+                this.style.transform = '';
+            });
+            
+            dictionaryButton.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+            });
+            
+            // Add click tracking for dictionary button
+            dictionaryButton.addEventListener('click', function() {
+                console.log('Ge2 Dictionary button clicked');
+                
+                const originalText = this.querySelector('.scrolling-text');
+                const originalHTML = originalText.innerHTML;
+                
+                originalText.innerHTML = 'Opening Dictionary<span class="loading-dots"><span></span><span></span><span></span></span>';
+                originalText.style.animation = 'none';
+                
+                setTimeout(() => {
+                    originalText.innerHTML = originalHTML;
+                    originalText.style.animation = 'scroll-text 10s linear infinite';
+                }, 1500);
+            });
+            
+            // Add touch feedback for social buttons
+            document.querySelectorAll('.social-btn').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.9)';
+                });
+                
+                btn.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+                
+                btn.addEventListener('mousedown', function() {
+                    this.style.transform = 'scale(0.9)';
+                });
+                
+                btn.addEventListener('mouseup', function() {
+                    this.style.transform = '';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+                
+                // Add click tracking for social buttons
+                btn.addEventListener('click', function() {
+                    const platform = this.getAttribute('title') || this.querySelector('i').className;
+                    console.log(`Social button clicked: ${platform}`);
+                });
+            });
+            
+            // Add touch feedback for collapsible buttons
+            document.querySelectorAll('.collapsible-btn').forEach(btn => {
+                btn.addEventListener('touchstart', function() {
+                    this.style.opacity = '0.8';
+                });
+                
+                btn.addEventListener('touchend', function() {
+                    this.style.opacity = '';
+                });
+                
+                btn.addEventListener('mousedown', function() {
+                    this.style.opacity = '0.8';
+                });
+                
+                btn.addEventListener('mouseup', function() {
+                    this.style.opacity = '';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.opacity = '';
+                });
+            });
+            
+            // Adjust scrolling speed based on container width
+            function adjustScrollingSpeed() {
+                const scrollingText = document.querySelector('.scrolling-text');
+                const container = document.querySelector('.scrolling-text-container');
+                const textWidth = scrollingText.scrollWidth;
+                const containerWidth = container.offsetWidth;
+                
+                const baseDuration = 10;
+                const calculatedDuration = (textWidth / containerWidth) * baseDuration;
+                const duration = Math.max(8, Math.min(15, calculatedDuration));
+                
+                scrollingText.style.animationDuration = `${duration}s`;
+            }
+            
+            // Adjust on load and resize
+            window.addEventListener('load', adjustScrollingSpeed);
+            window.addEventListener('resize', adjustScrollingSpeed);
+            
+            // Initial adjustment
+            setTimeout(adjustScrollingSpeed, 100);
+            
+            // Auto-expand first section on load for better UX
+            setTimeout(() => {
+                document.getElementById('directions-btn').click();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
